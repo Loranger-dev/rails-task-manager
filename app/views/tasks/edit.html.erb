@@ -1,0 +1,28 @@
+<div class="card shadow-sm border-0 rounded-4 m-3" style="width: 24rem;">
+  <div class="card-body p-4">
+    <h2 class="card-title fs-4 fw-semibold mb-1">Edit task</h2>
+    <p class="text-body-secondary small mb-4">Update your task clearly and efficiently.</p>
+
+    <%= form_with model: @task do |f| %>
+      <div class="mb-3">
+        <%= f.label :title, class: "form-label fw-medium" %>
+        <%= f.text_field :title, class: "form-control rounded-3" %>
+      </div>
+
+      <div class="mb-3">
+        <%= f.label :details, class: "form-label fw-medium" %>
+        <%= f.text_area :details, class: "form-control rounded-3", rows: 4 %>
+      </div>
+
+      <div class="form-check mb-4">
+        <%= f.check_box :completed, class: "form-check-input" %>
+        <%= f.label :completed, class: "form-check-label" %>
+      </div>
+
+      <div class="d-grid gap-2">
+        <%= f.submit "Update task", class: "btn btn-dark rounded-pill py-2 fw-medium" %>
+        <%= link_to "Back to tasks", tasks_path, class: "btn btn-outline-secondary rounded-pill" %>
+      </div>
+    <% end %>
+  </div>
+</div>

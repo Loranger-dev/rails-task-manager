@@ -1,0 +1,23 @@
+<div class="card shadow-sm border-0 rounded-4 m-3" style="width: 24rem;">
+  <div class="card-body p-4">
+    <h2 class="card-title fs-4 fw-semibold mb-1">My tasks</h2>
+    <p class="text-body-secondary small mb-4">Manage your tasks clearly and efficiently.</p>
+
+    <ul class="list-group list-group-flush mb-4">
+      <% @tasks.each do |task| %>
+        <li class="list-group-item px-0 py-3 d-flex justify-content-between align-items-center">
+          <%= link_to task.title, task_path(task), class: "text-decoration-none text-body fw-medium" %>
+
+          <%= link_to task_path(task),
+              data: { turbo_method: :delete, turbo_confirm: "Are you sure?" },
+              class: "btn btn-sm btn-outline-danger rounded-circle d-inline-flex align-items-center justify-content-center",
+              style: "width: 36px; height: 36px;" do %>
+            <i class="fa-regular fa-trash-can"></i>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+
+    <%= link_to "Add a new task", new_task_path, class: "btn btn-dark w-100 rounded-pill fw-medium py-2" %>
+  </div>
+</div>
